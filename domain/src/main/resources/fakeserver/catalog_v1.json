@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "timezone": "Asia/Dhaka",
+  "currency": "BDT",
+  "products": [
+    {
+      "id": "americano", "name": "Americano", "category": "BEVERAGE", "basePrice": 18000,
+      "sizes": [ { "id": "regular", "name": "Regular", "price": 0 }, { "id": "large", "name": "Large", "price": 4000 } ],
+      "modifierGroupIds": [ "milk", "shots", "syrup" ]
+    },
+    {
+      "id": "latte", "name": "Latte", "category": "BEVERAGE", "basePrice": 22000,
+      "sizes": [ { "id": "regular", "name": "Regular", "price": 0 }, { "id": "large", "name": "Large", "price": 5000 } ],
+      "modifierGroupIds": [ "milk", "shots", "syrup" ]
+    },
+    {
+      "id": "iced-tea", "name": "Iced Tea", "category": "BEVERAGE", "basePrice": 12000,
+      "sizes": [ { "id": "regular", "name": "Regular", "price": 0 }, { "id": "large", "name": "Large", "price": 3000 } ],
+      "modifierGroupIds": [ "syrup" ]
+    },
+    { "id": "chicken-sandwich", "name": "Chicken Sandwich", "category": "FOOD", "basePrice": 32000 },
+    { "id": "veg-wrap", "name": "Veg Wrap", "category": "FOOD", "basePrice": 26000 },
+    { "id": "croissant", "name": "Croissant", "category": "BAKERY", "basePrice": 15000 },
+    { "id": "brownie", "name": "Brownie", "category": "BAKERY", "basePrice": 12000 }
+  ],
+  "modifierGroups": [
+    {
+      "id": "milk", "name": "Milk", "max": 1,
+      "options": [ { "id": "oat", "name": "Oat", "price": 6000 }, { "id": "almond", "name": "Almond", "price": 7000 } ]
+    },
+    {
+      "id": "shots", "name": "Shots", "max": 2,
+      "options": [ { "id": "extra-shot", "name": "Extra shot", "price": 5000 } ]
+    },
+    {
+      "id": "syrup", "name": "Syrup", "maxDistinct": 2, "maxPerOption": 1,
+      "options": [
+        { "id": "vanilla", "name": "Vanilla", "price": 3000 },
+        { "id": "caramel", "name": "Caramel", "price": 3000 },
+        { "id": "hazelnut", "name": "Hazelnut", "price": 3500 }
+      ]
+    }
+  ],
+  "rules": [
+    { "id": "R1", "type": "REQUIRES", "optionId": "hazelnut", "optionIds": [ "oat", "almond" ] },
+    { "id": "R2", "type": "EXCLUDES", "optionId": "almond", "optionIds": [ "caramel" ] }
+  ],
+  "promotions": {
+    "bundles": [
+      { "id": "P1", "name": "Bakery 3-for-2", "category": "BAKERY", "buy": 3, "free": 1 }
+    ],
+    "timedDiscounts": [
+      { "id": "P2", "name": "Happy hour", "category": "BEVERAGE", "percentBps": 1000, "startTime": "15:00:00", "endTime": "17:00:00" }
+    ],
+    "orderDiscounts": [
+      { "id": "T1", "name": "1,000+ order: 80 off", "kind": "THRESHOLD_FIXED", "tieBreakRank": 0, "minSubtotal": 100000, "amountOff": 8000 },
+      { "id": "C1", "name": "Coupon DEVS10", "kind": "COUPON_PERCENT", "tieBreakRank": 1, "code": "DEVS10", "percentBps": 1000, "cap": 12000, "validUntil": "2026-12-01T00:00:00+06:00" }
+    ]
+  },
+  "tax": { "id": "VAT", "name": "VAT", "rateBps": 500 }
+}
