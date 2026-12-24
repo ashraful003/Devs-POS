@@ -1,0 +1,55 @@
+{
+  "businessDate": "2026-11-20",
+  "orders": [
+    {
+      "id": "O1", "time": "08:40:00",
+      "lines": [
+        { "productId": "americano", "sizeId": "regular", "quantity": 1 },
+        { "productId": "croissant", "quantity": 1 }
+      ],
+      "payments": [ { "method": "CASH" } ]
+    },
+    {
+      "id": "O2", "time": "15:10:00",
+      "lines": [
+        { "productId": "latte", "sizeId": "large", "options": { "oat": 1 }, "quantity": 2 },
+        { "productId": "brownie", "quantity": 3 }
+      ],
+      "payments": [ { "method": "CARD" } ]
+    },
+    {
+      "id": "O3", "time": "16:59:00", "coupon": "DEVS10",
+      "lines": [
+        { "productId": "iced-tea", "sizeId": "large", "quantity": 3 },
+        { "productId": "chicken-sandwich", "quantity": 2 }
+      ],
+      "payments": [ { "method": "CARD", "amount": 50000 }, { "method": "CASH" } ]
+    },
+    {
+      "id": "O4", "time": "17:00:00",
+      "lines": [
+        { "productId": "americano", "sizeId": "large", "options": { "oat": 1, "extra-shot": 2, "hazelnut": 1 }, "quantity": 1 },
+        { "productId": "veg-wrap", "quantity": 2 },
+        { "productId": "brownie", "quantity": 1 },
+        { "productId": "croissant", "quantity": 2 }
+      ],
+      "payments": [ { "method": "CARD" } ]
+    },
+    {
+      "id": "O5", "time": "11:20:00", "coupon": "DEVS10",
+      "lines": [
+        { "productId": "latte", "sizeId": "regular", "options": { "almond": 1 }, "quantity": 1 },
+        { "productId": "veg-wrap", "quantity": 1 }
+      ],
+      "payments": [ { "method": "CASH" } ]
+    },
+    {
+      "id": "O6", "time": "15:45:00",
+      "lines": [
+        { "productId": "croissant", "quantity": 6 },
+        { "productId": "americano", "sizeId": "regular", "quantity": 2 }
+      ],
+      "payments": [ { "method": "CASH" } ]
+    }
+  ]
+}
